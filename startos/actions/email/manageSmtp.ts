@@ -60,7 +60,15 @@ export const manageSmtp = sdk.Action.withInput(
     const store = await storeJson
       .read((s) => ({ smtp: s.smtp, advanced: s.smtpAdvanced }))
       .once()
-    const smtpValue = smtpPrefill(store?.smtp ?? null)
+    const smtp = store?.smtp ?? null
+    // Optional action text fields reject empty strings.
+    if (smtp?.selection === 'system') {
+      smtp.value.customFrom = smtp.value.customFrom || null
+    } else if (smtp?.selection === 'custom') {
+      const credentials = smtp.value.provider.value
+      credentials.password = credentials.password || null
+    }
+    const smtpValue = smtpPrefill(smtp)
     const advanced = store?.advanced ?? {
       skipTlsVerify: false,
       authType: 'plain' as const,
@@ -72,9 +80,15 @@ export const manageSmtp = sdk.Action.withInput(
   },
 
   async ({ effects, input }) => {
-    await storeJson.merge(effects, {
-      smtp: input.smtp,
-      smtpAdvanced: input.advanced,
-    })
+    await storeJson.update(
+      effects,
+      (s) =>
+        s && {
+          ...s,
+          // Only the selected SMTP mode retains credentials.
+          smtp: input.smtp,
+          smtpAdvanced: { ...s.smtpAdvanced, ...input.advanced },
+        },
+    )
   },
 )

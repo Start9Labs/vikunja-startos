@@ -17,7 +17,7 @@ export const VIKUNJA_UID = 1000 as const
 export const VIKUNJA_GID = 1000 as const
 
 export const dataMount = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: DATA_MOUNT,
   readonly: false,
