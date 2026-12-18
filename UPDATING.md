@@ -44,6 +44,10 @@ Compare against `images.vikunja.source.dockerTag` in `startos/manifest/index.ts`
   | `testmail <address>`                             | Send Test Email                  |
   | `doctor`                                         | Run Diagnostics                  |
 
+- **Send Test Email reflects the SMTP result.** With STARTTLS selected, verify that a compatible relay
+  accepts the message and the action reports success. With a relay that does not offer STARTTLS,
+  verify that the action shows the mailer's error, even if `testmail` exits zero.
+
 - **No config key the package sets has moved.** The package configures Vikunja only through `VIKUNJA_*` environment variables (see `getVikunjaEnv` in `startos/utils.ts`). Diff `pkg/config/config.go` between the two tags and check none of them were renamed or removed.
 
 - **Read the release post** at <https://vikunja.io/changelog/> for the whole range crossed, for security fixes to lead the release notes with.

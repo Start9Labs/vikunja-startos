@@ -7,6 +7,7 @@ import {
   customCredentials,
   getVikunjaEnv,
   mailerEnv,
+  unwrapVikunjaLogs,
   withVikunjaCli,
 } from '../../utils'
 
@@ -91,7 +92,13 @@ export const testmail = sdk.Action.withInput(
         ['/app/vikunja/vikunja', 'testmail', input.to],
         { env, user: 'vikunja' },
       )
-      if (res.exitCode !== 0) {
+      // Vikunja can log a send failure and still exit zero.
+      if (
+        res.exitCode !== 0 ||
+        !unwrapVikunjaLogs(res.stdout.toString())
+          .split('\n')
+          .includes('Testmail successfully sent.')
+      ) {
         throw new Error(
           i18n('Vikunja could not send the test email: ${stderr}', {
             stderr: cliFailure(res),
