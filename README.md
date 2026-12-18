@@ -164,7 +164,7 @@ Whether users can delete their own accounts from Vikunja's settings. On by defau
 
 #### Configure SMTP
 
-Disabled, the server's system SMTP, or custom credentials, with certificate verification and the authentication type under Advanced.
+Disabled, the server's system SMTP, or custom credentials, with certificate verification and the authentication type under Advanced. With STARTTLS selected, Vikunja refuses to send when the server does not offer STARTTLS rather than falling back to plaintext.
 
 #### Send Test Email
 
