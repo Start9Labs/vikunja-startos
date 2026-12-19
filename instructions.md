@@ -40,7 +40,7 @@ Projects, tasks, kanban boards, gantt charts, table views, filters, labels and a
 
 **Email**
 
-- **Configure SMTP** — choose **Disabled**, **System** (your server's SMTP settings) or **Custom**. The **Advanced** section holds certificate-check and authentication options.
+- **Configure SMTP** — choose **Disabled**, **System** (your server's SMTP settings) or **Custom**. The **Advanced** section holds certificate-check and authentication options. With **STARTTLS** selected, Vikunja does not send email if the relay does not support it.
 - **Send Test Email** — send one message with the current settings. Run it before relying on reminders or password resets.
 - **Enable / Disable Email Reminders** — reminder emails for assigned and overdue tasks. Off by default, and they need SMTP.
 

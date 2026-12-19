@@ -1,23 +1,48 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '2.8.0:2',
+  version: '2.9.1:0',
   releaseNotes: {
-    en_US: `Vikunja stops without waiting for a running health check to finish.
+    en_US: `Updated Vikunja to 2.9.1.
 
-When saving custom SMTP settings, the username can no longer be empty. For a relay without authentication, enter any username and leave the password blank.`,
-    es_ES: `Vikunja se detiene sin esperar a que termine una comprobación de estado en curso.
+- Security: 26 security fixes
+- New: select tasks in the list and table views and edit them in bulk
+- New: open a task by its project identifier, such as /tasks/PROJ-12
+- New: when STARTTLS is selected for custom SMTP, email is no longer sent unencrypted if the server does not offer it
 
-Al guardar los ajustes de SMTP personalizados, el nombre de usuario ya no puede estar vacío. Si el servidor de retransmisión no requiere autenticación, introduce cualquier nombre de usuario y deja la contraseña en blanco.`,
-    de_DE: `Vikunja wird beendet, ohne auf den Abschluss einer laufenden Statusprüfung zu warten.
+[Full release notes](https://vikunja.io/changelog/vikunja-2.9.0-was-released/)`,
+    es_ES: `Vikunja actualizado a 2.9.1.
 
-Beim Speichern eigener SMTP-Einstellungen darf der Benutzername nicht mehr leer sein. Für ein Relay ohne Authentifizierung kann ein beliebiger Benutzername verwendet werden; das Passwort bleibt leer.`,
-    pl_PL: `Vikunja zatrzymuje się bez czekania na zakończenie trwającego sprawdzania stanu.
+- Seguridad: 26 correcciones de seguridad
+- Nuevo: selecciona tareas en las vistas de lista y tabla y edítalas en bloque
+- Nuevo: abre una tarea por el identificador de su proyecto, como /tasks/PROJ-12
+- Nuevo: con STARTTLS seleccionado en el SMTP personalizado, el correo ya no se envía sin cifrar si el servidor no lo ofrece
 
-Przy zapisywaniu własnych ustawień SMTP nazwa użytkownika nie może już być pusta. W przypadku serwera przekazującego pocztę bez uwierzytelniania wpisz dowolną nazwę użytkownika i pozostaw hasło puste.`,
-    fr_FR: `Vikunja s’arrête sans attendre la fin d’une vérification d’état en cours.
+[Notas de la versión completas](https://vikunja.io/changelog/vikunja-2.9.0-was-released/)`,
+    de_DE: `Vikunja auf 2.9.1 aktualisiert.
 
-Lors de l’enregistrement de paramètres SMTP personnalisés, le nom d’utilisateur ne peut plus être vide. Pour un relais sans authentification, saisissez un nom d’utilisateur quelconque et laissez le mot de passe vide.`,
+- Sicherheit: 26 Sicherheitskorrekturen
+- Neu: Aufgaben in der Listen- und Tabellenansicht auswählen und gemeinsam bearbeiten
+- Neu: eine Aufgabe über die Projektkennung öffnen, etwa /tasks/PROJ-12
+- Neu: Ist bei eigenem SMTP STARTTLS ausgewählt, werden E-Mails nicht mehr unverschlüsselt versendet, wenn der Server es nicht anbietet
+
+[Vollständige Versionshinweise](https://vikunja.io/changelog/vikunja-2.9.0-was-released/)`,
+    pl_PL: `Zaktualizowano Vikunja do wersji 2.9.1.
+
+- Bezpieczeństwo: 26 poprawek bezpieczeństwa
+- Nowość: zaznaczanie zadań w widokach listy i tabeli oraz ich zbiorcza edycja
+- Nowość: otwieranie zadania po identyfikatorze projektu, np. /tasks/PROJ-12
+- Nowość: gdy we własnym SMTP wybrano STARTTLS, poczta nie jest już wysyłana bez szyfrowania, jeśli serwer go nie oferuje
+
+[Pełne informacje o wydaniu](https://vikunja.io/changelog/vikunja-2.9.0-was-released/)`,
+    fr_FR: `Vikunja mis à jour vers la version 2.9.1.
+
+- Sécurité : 26 correctifs de sécurité
+- Nouveau : sélection de tâches dans les vues liste et tableau et modification groupée
+- Nouveau : ouverture d’une tâche par l’identifiant de son projet, par exemple /tasks/PROJ-12
+- Nouveau : lorsque STARTTLS est choisi pour un SMTP personnalisé, les e-mails ne sont plus envoyés en clair si le serveur ne le propose pas
+
+[Notes de version complètes](https://vikunja.io/changelog/vikunja-2.9.0-was-released/)`,
   },
   migrations: {
     up: async ({ effects }) => {},

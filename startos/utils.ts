@@ -99,6 +99,8 @@ export function mailerEnv(
     VIKUNJA_MAILER_FROMEMAIL: creds.from,
     VIKUNJA_MAILER_USERNAME: creds.username,
     VIKUNJA_MAILER_FORCESSL: creds.security === 'tls' ? 'true' : 'false',
+    VIKUNJA_MAILER_FORCESTARTTLS:
+      creds.security === 'starttls' ? 'true' : 'false',
     VIKUNJA_MAILER_SKIPTLSVERIFY: advanced.skipTlsVerify ? 'true' : 'false',
     VIKUNJA_MAILER_AUTHTYPE: advanced.authType,
   }
@@ -283,7 +285,7 @@ const VIKUNJA_LOG_LINE =
 
 // Runtime boot chatter; it shares stdout with the real output.
 const VIKUNJA_BOOTSTRAP_LOG =
-  /^(No config file found|Running migrations|Using SQLite|Ran all migrations|No license key)/
+  /^(No config file found|Running migrations|Using SQLite|Ran all migrations|No license key|Instance ID: )/
 
 // `repair` reports as log lines, so `stripVikunjaLogs` would drop its whole output.
 export function unwrapVikunjaLogs(text: string): string {
